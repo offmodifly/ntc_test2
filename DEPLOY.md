@@ -39,7 +39,7 @@ sudo gitlab-runner restart
 ## 3. Push โค้ดขึ้น GitLab
 
 ```bash
-git remote add gitlab https://gitlab.vecskill.ovec/root/ntc69.git
+git remote add gitlab https://gitlab.vecskill.ovec/offmodifly/ntc69.git
 git push gitlab main
 ```
 
