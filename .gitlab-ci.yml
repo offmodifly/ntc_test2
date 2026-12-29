@@ -34,21 +34,21 @@ deploy:
   stage: deploy
   environment:
     name: production
-    url: http://10.20.30.102:3000
+    url: http://10.20.30.102:4200
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
   script:
-    - docker compose -p ntc69 -f docker-compose.deploy.yml up -d --build --remove-orphans
+    - docker compose -p ntc_test2 -f docker-compose.deploy.yml up -d --build --remove-orphans
     # รอให้ backend และหน้าเว็บตอบกลับ (สูงสุด 60 รอบ x 3 วินาที)
     - |
       for attempt in $(seq 1 60); do
-        if curl --silent --fail http://127.0.0.1:3001/health >/dev/null &&
-           curl --silent --fail http://127.0.0.1:3000/ >/dev/null; then
-          echo "Deploy สำเร็จ เปิดเว็บได้ที่พอร์ต 3000"
+        if curl --silent --fail http://127.0.0.1:4201/health >/dev/null &&
+           curl --silent --fail http://127.0.0.1:4200/ >/dev/null; then
+          echo "Deploy สำเร็จ เปิดเว็บได้ที่พอร์ต 4200"
           exit 0
         fi
         sleep 3
       done
-      docker compose -p ntc69 -f docker-compose.deploy.yml ps
-      docker compose -p ntc69 -f docker-compose.deploy.yml logs --no-color --tail 100
+      docker compose -p ntc_test2 -f docker-compose.deploy.yml ps
+      docker compose -p ntc_test2 -f docker-compose.deploy.yml logs --no-color --tail 100
       exit 1

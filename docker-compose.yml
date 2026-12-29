@@ -22,7 +22,7 @@ services:
     container_name: ntc69_backend
     depends_on:
       - mysql
-    ports: ["3001:3001"]
+    ports: ["3100:3001"]
     command: npx -y nodemon -L index.js
     restart: always
     volumes:
